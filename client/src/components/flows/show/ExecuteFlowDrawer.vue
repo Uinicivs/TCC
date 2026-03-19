@@ -2,7 +2,7 @@
   <Drawer
     :visible="visible"
     position="right"
-    header="Executar Fluxo"
+    header="Run Flow"
     :style="{ width: '30rem' }"
     :breakpoints="{ '1199px': '75vw', '575px': '90vw' }"
     @update:visible="emit('update:visible', $event)"
@@ -10,14 +10,14 @@
     <div class="flex flex-col gap-4 h-full">
       <div v-if="!startVariables.length" class="text-center m-auto">
         <i class="pi pi-info-circle text-4xl" />
-        <p class="text-lg font-medium mb-2">Nenhuma variável de entrada</p>
+        <p class="text-lg font-medium mb-2">No input variables</p>
         <p class="text-sm">
-          Este fluxo não possui variáveis de entrada configuradas no nó de início.
+          This flow has no input variables configured on the start node.
         </p>
       </div>
 
       <div v-else class="space-y-4">
-        <p class="text-sm">Preencha os valores das variáveis para executar o fluxo.</p>
+        <p class="text-sm">Fill in variable values to run the flow.</p>
 
         <div
           v-for="variable in startVariables"
@@ -34,7 +34,7 @@
             v-if="variable.type === 'text'"
             :id="`var-${variable.displayName}`"
             v-model="formData[variable.displayName] as string"
-            :placeholder="`Digite o valor para ${variable.displayName}`"
+            :placeholder="`Enter a value for ${variable.displayName}`"
             :disabled="loading"
             :required="variable.required"
             size="small"
@@ -45,7 +45,7 @@
             v-else-if="variable.type === 'number'"
             :id="`var-${variable.displayName}`"
             v-model="formData[variable.displayName] as number"
-            :placeholder="`Digite o valor para ${variable.displayName}`"
+            :placeholder="`Enter a value for ${variable.displayName}`"
             :disabled="loading"
             :required="variable.required"
             size="small"
@@ -59,7 +59,7 @@
               :disabled="loading"
             />
             <span class="text-sm">
-              {{ formData[variable.displayName] ? 'Sim' : 'Não' }}
+              {{ formData[variable.displayName] ? 'Yes' : 'No' }}
             </span>
           </div>
 
@@ -83,7 +83,7 @@
     <template #footer>
       <div class="flex justify-end gap-2">
         <Button
-          label="Cancelar"
+          label="Cancel"
           severity="secondary"
           variant="outlined"
           size="small"
@@ -92,7 +92,7 @@
         />
 
         <Button
-          label="Executar"
+          label="Run"
           size="small"
           :loading="loading"
           :disabled="!isFormValid || !startVariables.length"
@@ -134,10 +134,10 @@ const executionError = ref<string | null>(null)
 
 const getTypeLabel = (type: string): string => {
   const labels: Record<string, string> = {
-    text: 'Texto',
-    number: 'Número',
-    bool: 'Booleano',
-    list: 'Lista',
+    text: 'Text',
+    number: 'Number',
+    bool: 'Boolean',
+    list: 'List',
   }
   return labels[type] || type
 }
@@ -189,7 +189,7 @@ const validateAndParseInput = (variable: Variable, value: unknown): unknown => {
       try {
         return JSON.parse(value)
       } catch {
-        throw new Error(`Formato inválido para ${variable.displayName}. Use JSON válido.`)
+        throw new Error(`Invalid format for ${variable.displayName}. Use valid JSON.`)
       }
     }
   }
@@ -197,7 +197,7 @@ const validateAndParseInput = (variable: Variable, value: unknown): unknown => {
   if (variable.type === 'number' && typeof value === 'string') {
     const num = Number(value)
     if (isNaN(num)) {
-      throw new Error(`${variable.displayName} deve ser um número válido.`)
+      throw new Error(`${variable.displayName} must be a valid number.`)
     }
     return num
   }
@@ -223,17 +223,17 @@ const handleExecute = async () => {
 
     toast.add({
       severity: 'success',
-      summary: 'Sucesso!',
-      detail: 'Fluxo executado com sucesso',
+      summary: 'Success!',
+      detail: 'Flow ran successfully',
       life: 3000,
     })
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Erro desconhecido'
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error'
     executionError.value = errorMessage
 
     toast.add({
       severity: 'error',
-      summary: 'Erro na Execução',
+      summary: 'Execution Error',
       detail: errorMessage,
       life: 5000,
     })

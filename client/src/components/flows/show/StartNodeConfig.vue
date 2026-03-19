@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-4">
     <div class="space-y-3">
-      <h4 class="font-semibold text-md">Variáveis de entrada</h4>
+      <h4 class="font-semibold text-md">Input variables</h4>
       <div
         v-for="(variable, index) in variables"
         :key="`variable-${index}`"
@@ -13,7 +13,7 @@
               :for="`name-${index}-${variable.displayName}`"
               class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
             >
-              Nome da Variável
+              Variable Name
             </label>
             <InputText
               v-model="variable.displayName"
@@ -49,7 +49,7 @@
               option-label="label"
               option-value="value"
               size="small"
-              placeholder="Selecione o tipo"
+              placeholder="Select type"
               class="w-full !bg-transparent"
               @change="updateVariables"
             />
@@ -67,7 +67,7 @@
                 :for="`required-${index}-${variable.displayName}`"
                 class="text-sm font-medium text-gray-700 dark:text-gray-300"
               >
-                Variável obrigatória
+                Required variable
               </label>
             </div>
           </div>
@@ -87,7 +87,7 @@
 
     <Button
       icon="pi pi-plus"
-      label="Adicionar variável"
+      label="Add variable"
       severity="secondary"
       outlined
       size="small"
@@ -95,7 +95,7 @@
     />
 
     <div v-if="shouldShowAvailableVariablesLabel" class="mt-4 rounded-lg">
-      <p class="text-sm font-medium mb-2">Variáveis Disponíveis:</p>
+      <p class="text-sm font-medium mb-2">Available Variables:</p>
       <div class="flex flex-wrap gap-1">
         <template v-for="(variable, variableIndex) in variables" :key="`tag-${variableIndex}`">
           <div class="relative">
@@ -124,15 +124,15 @@ interface StartNodeSettings {
 const settings = defineModel<StartNodeSettings>({ required: true })
 
 const variableSchema = z.object({
-  displayName: z.string().min(1, 'O nome da variável é obrigatório'),
+  displayName: z.string().min(1, 'Variable name is required'),
   type: z.enum(['text', 'number', 'bool']),
   required: z.boolean(),
 })
 
 const variableTypes: Array<{ label: string; value: VariableType }> = [
-  { label: 'Texto', value: 'text' },
-  { label: 'Número', value: 'number' },
-  { label: 'Booleano', value: 'bool' },
+  { label: 'Text', value: 'text' },
+  { label: 'Number', value: 'number' },
+  { label: 'Boolean', value: 'bool' },
 ]
 
 const variables = ref<Variable[]>([])

@@ -3,7 +3,7 @@
     v-model:visible="isVisible"
     modal
     dismissable-mask
-    :header="`Casos de Teste - ${nodeName}`"
+    :header="`Test Cases - ${nodeName}`"
     :style="{ width: '50rem' }"
     :breakpoints="{ '960px': '75vw', '641px': '90vw' }"
   >

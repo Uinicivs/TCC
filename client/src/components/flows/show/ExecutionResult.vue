@@ -2,7 +2,7 @@
   <div class="mt-4 p-3 rounded-lg result-wrapper">
     <h4 class="font-medium mb-2 flex items-center gap-2">
       <i class="pi pi-check-circle text-emerald-600" />
-      Resultado da Execução
+      Execution Result
     </h4>
     <div class="p-3 font-mono text-sm">
       <pre>{{ JSON.stringify(result, null, 2) }}</pre>

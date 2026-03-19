@@ -40,11 +40,11 @@ const { getStartNodeVariables } = storeToRefs(flowStore)
 const getCreateNodeButtonLabel = computed(() => {
   const handleId = props.handleId || ''
   if (handleId.includes('right')) {
-    return 'Falso'
+    return 'False'
   }
 
   if (handleId.includes('left')) {
-    return 'Verdadeiro'
+    return 'True'
   }
 
   return ''
@@ -76,26 +76,26 @@ const shouldDisableNextButton = computed(() => {
 
 const getDisabledMessage = computed(() => {
   if (!hasNodeTypeSelected) {
-    return 'Selecione um tipo de nó para continuar'
+    return 'Select a node type to continue'
   }
   if (currentStep.value === 2 && !hasNodeLabelFilled) {
-    return 'Preencha o nome do nó para continuar'
+    return 'Enter the node name to continue'
   }
 
   if (selectedNode.value?.type === 'start') {
     const inputs = (nodeData.settings as Record<string, unknown>)?.inputs as Array<Variable>
     if (!inputs?.length) {
-      return 'Adicione pelo menos uma variável de entrada'
+      return 'Add at least one input variable'
     }
     if (!inputs?.every(({ displayName }: Variable) => Boolean(displayName))) {
-      return 'Preencha o nome de todas as variáveis'
+      return 'Enter names for all variables'
     }
   }
 
   if (selectedNode.value?.type === 'conditional') {
     const expression = nodeData.settings?.expression as string
     if (!expression || !expression.trim()) {
-      return 'Digite uma expressão para continuar'
+      return 'Enter an expression to continue'
     }
 
     const requiredVariables = getStartNodeVariables.value.filter(
@@ -109,7 +109,7 @@ const getDisabledMessage = computed(() => {
         const variableNames = missingVariables
           .map(({ displayName }: Variable) => displayName)
           .join(', ')
-        return `Inclua as variáveis obrigatórias na expressão: ${variableNames}`
+        return `Include required variables in the expression: ${variableNames}`
       }
     }
   }
@@ -145,7 +145,7 @@ const getDisabledMessage = computed(() => {
               class="cursor-pointer"
               @click="handleStepNavigation.goTo(steps.chooseNode)"
             >
-              <span class="hidden sm:inline">Selecionar tipo</span>
+              <span class="hidden sm:inline">Select type</span>
             </Step>
             <Step
               :value="steps.setupTitle"
@@ -154,7 +154,7 @@ const getDisabledMessage = computed(() => {
               @click="hasNodeTypeSelected ? handleStepNavigation.goTo(steps.setupTitle) : null"
             >
               <span class="hidden sm:inline">
-                {{ shouldShowConfigStep ? 'Configurar nó' : 'Configurar nó' }}
+                {{ shouldShowConfigStep ? 'Configure node' : 'Configure node' }}
               </span>
             </Step>
           </StepList>
@@ -203,7 +203,7 @@ const getDisabledMessage = computed(() => {
           <div class="flex justify-between items-center w-full">
             <Button
               v-if="currentStep > steps.chooseNode"
-              label="Anterior"
+              label="Previous"
               class="self-start"
               size="small"
               icon="pi pi-chevron-left"
@@ -214,7 +214,7 @@ const getDisabledMessage = computed(() => {
             <div class="flex gap-2 w-full">
               <Button
                 v-if="currentStep === steps.setupTitle"
-                label="Criar nó"
+                label="Create node"
                 class="ml-auto"
                 size="small"
                 icon="pi pi-check"

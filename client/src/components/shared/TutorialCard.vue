@@ -44,20 +44,20 @@
         <div class="flex gap-2">
           <Button
             v-if="!isFirstStep"
-            label="Anterior"
+            label="Previous"
             severity="secondary"
             size="small"
             outlined
             @click="onPreviousStep"
           />
-          <Button v-if="!isLastStep" label="Próximo" size="small" @click="onNextStep" />
-          <Button v-else label="Concluir" size="small" @click="onFinish(false)" />
+          <Button v-if="!isLastStep" label="Next" size="small" @click="onNextStep" />
+          <Button v-else label="Finish" size="small" @click="onFinish(false)" />
         </div>
         <div class="flex items-center gap-3">
           <span class="text-xs text-neutral-500 dark:text-neutral-400">
             {{ stepIndex }} / {{ steps.length }}
           </span>
-          <Button label="Pular" severity="secondary" size="small" text @click="onFinish(true)" />
+          <Button label="Skip" severity="secondary" size="small" text @click="onFinish(true)" />
         </div>
       </div>
     </div>

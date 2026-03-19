@@ -37,7 +37,7 @@ const handleClick = () => {
       <WarningTooltip
         v-if="hasCases"
         type="success"
-        message="Clique para visualizar os casos de teste"
+        message="Click to view test cases"
       />
     </transition>
 

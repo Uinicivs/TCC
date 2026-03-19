@@ -63,23 +63,23 @@ const shouldDisableNextButton = computed(() => {
 
 const getDisabledMessage = computed(() => {
   if (!hasNodeLabelFilled.value) {
-    return 'Preencha o nome do nó para continuar'
+    return 'Enter the node name to continue'
   }
 
   if (selectedNode.value?.type === 'start') {
     const inputs = (nodeData.settings as Record<string, unknown>)?.inputs as Array<Variable>
     if (!inputs?.length) {
-      return 'Adicione pelo menos uma variável de entrada'
+      return 'Add at least one input variable'
     }
     if (!inputs?.every(({ displayName }: Variable) => Boolean(displayName))) {
-      return 'Preencha o nome de todas as variáveis'
+      return 'Enter names for all variables'
     }
   }
 
   if (selectedNode.value?.type === 'conditional') {
     const expression = nodeData.settings?.expression as string
     if (!expression || !expression.trim()) {
-      return 'Digite uma expressão para continuar'
+      return 'Enter an expression to continue'
     }
 
     const requiredVariables = getStartNodeVariables.value.filter(
@@ -93,7 +93,7 @@ const getDisabledMessage = computed(() => {
         const variableNames = missingVariables
           .map(({ displayName }: Variable) => displayName)
           .join(', ')
-        return `Inclua as variáveis obrigatórias na expressão: ${variableNames}`
+        return `Include required variables in the expression: ${variableNames}`
       }
     }
   }
@@ -102,7 +102,7 @@ const getDisabledMessage = computed(() => {
 })
 
 const getDialogHeader = computed<string>(() => {
-  return `Editar ${selectedNode.value?.name}`
+  return `Edit ${selectedNode.value?.name}`
 })
 
 const hasNodeLabelFilled = computed(() => nodeData.title?.trim().length > 0)
@@ -193,7 +193,7 @@ defineExpose({
 
           <div class="flex justify-between items-center w-full">
             <Button
-              label="Atualizar nó"
+              label="Update node"
               class="ml-auto"
               size="small"
               icon="pi pi-check"

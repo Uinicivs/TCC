@@ -8,7 +8,7 @@ import type { TCreateFlowPayload } from '@/services/flowService'
 import type { IFlow } from '@/interfaces/flow'
 
 const flowSchema = z.object({
-  flowName: z.string().min(1, 'O nome do fluxo é obrigatório'),
+  flowName: z.string().min(1, 'Flow name is required'),
 })
 
 interface Props {
@@ -128,13 +128,13 @@ watch(
     :style="{ width: '40rem' }"
     modal
     dismissable-mask
-    :header="props.mode === 'edit' ? 'Editar Fluxo' : 'Criar Novo Fluxo'"
+    :header="props.mode === 'edit' ? 'Edit Flow' : 'Create New Flow'"
     @update:visible="closeModal"
   >
     <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-2">
         <label for="flowName" class="font-medium">
-          Nome do Fluxo <span class="text-red-700">*</span>
+          Flow Name <span class="text-red-700">*</span>
           <InputText
             id="flowName"
             v-model="newFlow.flowName"
@@ -143,7 +143,7 @@ watch(
             autofocus
             required
             size="small"
-            placeholder="Digite o nome do fluxo"
+            placeholder="Enter flow name"
             class="w-full !bg-transparent"
           />
         </label>
@@ -154,11 +154,11 @@ watch(
 
       <div class="flex flex-col gap-2">
         <label for="flowDescription" class="font-medium">
-          Descrição (opcional)
+          Description (optional)
           <Textarea
             id="flowDescription"
             v-model="newFlow.flowDescription"
-            placeholder="Digite uma descrição para o fluxo"
+            placeholder="Enter a description for the flow"
             :disabled="loading"
             :rows="3"
             class="w-full !bg-transparent"
@@ -170,7 +170,7 @@ watch(
     <template #footer>
       <div class="flex justify-end gap-2">
         <Button
-          label="Cancelar"
+          label="Cancel"
           severity="secondary"
           variant="outlined"
           size="small"
@@ -179,7 +179,7 @@ watch(
         />
 
         <Button
-          :label="props.mode === 'edit' ? 'Salvar Alterações' : 'Criar Fluxo'"
+          :label="props.mode === 'edit' ? 'Save Changes' : 'Create Flow'"
           size="small"
           :loading
           @click="handleAction"

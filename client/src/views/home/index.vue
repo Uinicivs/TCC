@@ -27,15 +27,20 @@ const toast = useToast()
 
 const flowLimit = Number(import.meta.env.VITE_DECISION_FLOW_LIMIT) || 10
 
+type ViewMode = 'Table' | 'Cards'
+
+const normalizeViewMode = (mode: string | null): ViewMode => {
+  if (mode === 'Table' || mode === 'Tabela') return 'Table'
+  return 'Cards'
+}
+
 const flows = ref<IFlow[]>([])
 const loading = ref(false)
 const showFlowFormModal = ref(false)
 const selectedFlow = ref<IFlow | null>(null)
 const modalMode = ref<'create' | 'edit'>('create')
-const activeMode = ref<'Tabela' | 'Cards'>(
-  (localStorage.getItem('flow-view-mode') as 'Tabela' | 'Cards') || 'Cards',
-)
-const modeOptions = ['Tabela', 'Cards']
+const activeMode = ref<ViewMode>(normalizeViewMode(localStorage.getItem('flow-view-mode')))
+const modeOptions: ViewMode[] = ['Table', 'Cards']
 
 onMounted(async () => {
   await loadFlows()
@@ -66,7 +71,7 @@ const viewFlow = () => {
 }
 
 const formatDate = (date: Date) => {
-  return new Intl.DateTimeFormat('pt-BR', {
+  return new Intl.DateTimeFormat('en-US', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -99,7 +104,7 @@ const handleCreateFlow = async (payload: TCreateFlowPayload) => {
 
     toast.add({
       severity: 'success',
-      detail: 'Fluxo criado com sucesso!',
+      detail: 'Flow created successfully!',
       life: 3000,
       closable: false,
     })
@@ -135,7 +140,7 @@ const handleUpdateFlow = async (flowId: string, payload: Partial<TCreateFlowPayl
 
     toast.add({
       severity: 'success',
-      detail: 'Fluxo atualizado com sucesso!',
+      detail: 'Flow updated successfully!',
       life: 3000,
       closable: false,
     })
@@ -162,7 +167,7 @@ const handleDeleteFlow = async () => {
 
     toast.add({
       severity: 'success',
-      detail: 'Fluxo excluído com sucesso!',
+      detail: 'Flow deleted successfully!',
       life: 3000,
       closable: false,
     })
@@ -180,17 +185,17 @@ const handleDeleteFlow = async () => {
 
 const menuItems = computed(() => [
   {
-    label: 'Ver',
+    label: 'View',
     icon: 'pi pi-eye',
     command: viewFlow,
   },
   {
-    label: 'Editar',
+    label: 'Edit',
     icon: 'pi pi-pencil',
     command: editFlow,
   },
   {
-    label: 'Excluir',
+    label: 'Delete',
     icon: 'pi pi-trash',
     command: handleDeleteFlow,
   },
@@ -228,9 +233,9 @@ watch(
     >
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full items-center">
         <div id="flow-list-header" class="flex flex-col gap-1 text-center md:text-left">
-          <h2 class="font-medium text-xl text-neutral-800 dark:text-white">Meus Fluxos</h2>
+          <h2 class="font-medium text-xl text-neutral-800 dark:text-white">My Flows</h2>
           <p class="font-light text-sm text-neutral-500 dark:text-white">
-            Aqui você pode visualizar, editar ou remover qualquer fluxo rapidamente.
+            Here you can quickly view, edit, or remove any flow.
           </p>
         </div>
 
@@ -238,15 +243,15 @@ watch(
           <Button
             v-if="flows.length < flowLimit"
             id="create-flow-button"
-            label="Criar novo fluxo"
+            label="Create new flow"
             size="small"
             :loading="loading"
             @click="createNewFlow"
           />
           <Button
             v-else
-            v-tooltip.top="`Você só pode criar até ${flowLimit} fluxos.`"
-            label="Limite atingido"
+            v-tooltip.top="`You can only create up to ${flowLimit} flows.`"
+            label="Limit reached"
             size="small"
             disabled
           />
@@ -294,7 +299,7 @@ watch(
                       {{ flow.flowDescription || '-' }}
                     </p>
                     <div class="text-xs text-neutral-500 dark:text-neutral-400">
-                      Última atualização: {{ formatDate(flow.updatedAt) }}
+                      Last updated: {{ formatDate(flow.updatedAt) }}
                     </div>
                   </div>
                 </template>
@@ -305,7 +310,7 @@ watch(
               v-else-if="!flows.length"
               class="font-light text-neutral-500 mt-11 text-center flex items-center"
             >
-              Você ainda não possui nenhum fluxo.
+              You don't have any flows yet.
             </div>
           </div>
 
@@ -328,7 +333,7 @@ watch(
               (event) => showContextMenu(event.originalEvent as MouseEvent, event.data)
             "
           >
-            <Column field="name" header="Nome" class="min-w-[200px] text-sm">
+            <Column field="name" header="Name" class="min-w-[200px] text-sm">
               <template #body="{ data }">
                 {{ data.flowName }}
               </template>
@@ -336,7 +341,7 @@ watch(
 
             <Column
               field="description"
-              header="Descrição"
+              header="Description"
               class="lg:max-w-[500px] md:max-w-200px truncate text-sm"
             >
               <template #body="{ data }">
@@ -344,7 +349,7 @@ watch(
               </template>
             </Column>
 
-            <Column field="updatedAt" header="Última Atualização" class="min-w-[150px] text-sm">
+            <Column field="updatedAt" header="Last Updated" class="min-w-[150px] text-sm">
               <template #body="{ data }">
                 {{ formatDate(data.updatedAt) }}
               </template>
@@ -352,7 +357,7 @@ watch(
 
             <template #empty>
               <div v-if="!loading" class="font-light text-neutral-500 text-center h-full">
-                Você ainda não possui nenhum fluxo.
+                You don't have any flows yet.
               </div>
             </template>
           </DataTable>

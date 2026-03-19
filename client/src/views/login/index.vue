@@ -6,8 +6,8 @@
       >
         <div class="text-center mb-7">
           <img src="@/assets/svg/logo.png" class="mx-auto" alt="Rulify Logo" />
-          <h2 class="text-3xl mb-4">Bem-vindo!</h2>
-          <p>Faça login para acessar, testar e executar seus fluxos.</p>
+          <h2 class="text-3xl mb-4">Welcome!</h2>
+          <p>Sign in to access, test, and run your flows.</p>
         </div>
 
         <form class="flex flex-col gap-2" @submit.prevent="handleSubmit">
@@ -21,7 +21,7 @@
           <IconField>
             <InputText
               v-model="user.password"
-              placeholder="Senha"
+              placeholder="Password"
               :type="getInputType"
               size="small"
               class="w-full !bg-transparent"
@@ -32,7 +32,7 @@
               @click="showPassword = !showPassword"
             />
           </IconField>
-          <Button label="Entrar" type="submit" size="small" :loading="isLoading" />
+          <Button label="Sign in" type="submit" size="small" :loading="isLoading" />
         </form>
       </div>
     </DottedBackground>
@@ -81,8 +81,8 @@ const handleSubmit = async () => {
   if (!user.email || !user.password) {
     toast.add({
       severity: 'warn',
-      summary: 'Atenção',
-      detail: 'Por favor, preencha todos os campos',
+      summary: 'Warning',
+      detail: 'Please fill in all fields',
       life: 3000,
     })
     return
@@ -98,8 +98,8 @@ const handleSubmit = async () => {
 
     toast.add({
       severity: 'success',
-      summary: 'Sucesso',
-      detail: 'Login realizado com sucesso',
+      summary: 'Success',
+      detail: 'Signed in successfully',
       life: 3000,
     })
 
@@ -107,8 +107,8 @@ const handleSubmit = async () => {
   } catch (error) {
     toast.add({
       severity: 'error',
-      summary: 'Erro',
-      detail: error instanceof Error ? error.message : 'Erro ao fazer login',
+      summary: 'Error',
+      detail: error instanceof Error ? error.message : 'Failed to sign in',
       life: 3000,
     })
   } finally {

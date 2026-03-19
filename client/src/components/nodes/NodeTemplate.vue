@@ -59,7 +59,7 @@ const openDeleteDialog = () => {
 
   dialog.open(DeleteNodeDialog, {
     props: {
-      header: 'Confirmar Exclusão',
+      header: 'Confirm Deletion',
       style: { width: '30rem' },
       modal: true,
     },
@@ -81,13 +81,13 @@ const menuItems = computed(() => {
   const options = [
     {
       name: 'edit',
-      label: 'Editar',
+      label: 'Edit',
       icon: 'pi pi-pencil',
       command: openEditDialog,
     },
     {
       name: 'delete',
-      label: 'Excluir',
+      label: 'Delete',
       icon: 'pi pi-trash',
       command: openDeleteDialog,
     },

@@ -62,9 +62,9 @@ onMounted(async () => {
       flowStore.setNodes(frontendNodes)
     }
   } catch (err) {
-    error.value = err instanceof Error ? err.message : 'Erro inesperado ao carregar o fluxo'
+    error.value = err instanceof Error ? err.message : 'Unexpected error while loading the flow'
 
-    if (err instanceof Error && err.message.includes('não encontrado')) goBack()
+    if (err instanceof Error && err.message.toLowerCase().includes('not found')) goBack()
   } finally {
     isLoading.value = false
   }
@@ -107,7 +107,7 @@ const handleTutorialFinish = () => {
             <template #content>
               <div class="text-center p-4">
                 <ProgressSpinner class="mb-4" />
-                <p class="text-muted-color">Carregando fluxo...</p>
+                <p class="text-muted-color">Loading flow...</p>
               </div>
             </template>
           </Card>
@@ -119,11 +119,11 @@ const handleTutorialFinish = () => {
               <div class="text-center">
                 <div class="mb-4">
                   <i class="pi pi-exclamation-triangle !text-xl mr-2 inline text-red-500" />
-                  <h3 class="font-semibold mb-2 text-xl inline">Erro ao carregar fluxo</h3>
+                  <h3 class="font-semibold mb-2 text-xl inline">Error loading flow</h3>
                   <p>{{ error }}</p>
                 </div>
 
-                <Button label="Voltar" class="w-full" @click="goBack" size="small" />
+                <Button label="Back" class="w-full" @click="goBack" size="small" />
               </div>
             </template>
           </Card>
@@ -156,7 +156,7 @@ const handleTutorialFinish = () => {
                 <Button
                   id="test-flow-button"
                   icon="pi pi-sparkles"
-                  label="Testar"
+                  label="Test"
                   size="small"
                   variant="text"
                   severity="secondary"
@@ -164,7 +164,7 @@ const handleTutorialFinish = () => {
                 />
                 <Button
                   id="execute-flow-button"
-                  label="Executar"
+                  label="Run"
                   size="small"
                   variant="text"
                   severity="secondary"
@@ -172,7 +172,7 @@ const handleTutorialFinish = () => {
                 />
                 <Button
                   id="save-flow-button"
-                  label="Salvar"
+                  label="Save"
                   size="small"
                   :loading="isSaving"
                   @click="handleSave"

@@ -367,15 +367,15 @@ export const useFlowStore = defineStore('flow', () => {
       let message = ''
 
       if ((simplified === 'true' || simplified === 'false') && removedParts?.length) {
-        message = `A expressão "${removedParts.join(', ')}" é redundante.`
+        message = `The expression "${removedParts.join(', ')}" is redundant.`
       }
 
       if (simplified && simplified.length && simplified !== 'true' && simplified !== 'false') {
-        message = `A expressão "${original}" pode ser simplificada apenas por "${simplified}".`
+        message = `The expression "${original}" can be simplified to "${simplified}".`
       }
 
       if (removedParts?.length) {
-        message += `\nPartes sugeridas para remoção: ${removedParts.join(', ')}.`
+        message += `\nSuggested parts to remove: ${removedParts.join(', ')}.`
       }
 
       messagesByNode[nodeId] = message
@@ -393,9 +393,9 @@ export const useFlowStore = defineStore('flow', () => {
       if (constraints && constraints.length > 0) {
         const constraintsList = constraints.map((constraint) => `"${constraint}"`).join(', ')
         messagesByNode[nodeId] =
-          `Este nó possui ramificações sem conclusão.\nRestrições não cobertas: ${constraintsList}`
+          `This node has branches without an ending.\nUncovered constraints: ${constraintsList}`
       } else {
-        messagesByNode[nodeId] = 'Este nó possui ramificações sem conclusão.'
+        messagesByNode[nodeId] = 'This node has branches without an ending.'
       }
     })
 
@@ -411,10 +411,10 @@ export const useFlowStore = defineStore('flow', () => {
       if (reason) {
         const translatedReason =
           reason === 'unreachable'
-            ? 'Razão: Condição inalcançável'
+            ? 'Reason: Unreachable condition'
             : reason === 'unsatisfiable'
-              ? 'Razão: Condição insatisfatível'
-              : `Razão: ${reason}`
+              ? 'Reason: Unsatisfiable condition'
+              : `Reason: ${reason}`
 
         reasonsByNode[nodeId] = translatedReason
       }

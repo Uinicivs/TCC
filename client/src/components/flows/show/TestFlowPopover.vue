@@ -1,23 +1,23 @@
 <template>
   <Popover ref="test-flow-popover" class="!rounded-xl !shadow-lg">
     <div class="flex flex-col gap-3 min-w-64">
-      <p>Você está prestes a testar o fluxo.</p>
+      <p>You are about to test the flow.</p>
 
       <div class="flex flex-col gap-3 my-2">
         <label class="text-sm flex items-center justify-between gap-3">
-          Mostrar caminhos nunca alcançados
+          Show never-reached paths
           <ToggleSwitch v-model="settings.showUnreachable" />
         </label>
 
         <label class="text-sm flex items-center justify-between gap-3">
-          Mostrar caminhos alcançáveis
+          Show reachable paths
           <ToggleSwitch v-model="settings.showReachable" />
         </label>
       </div>
 
       <Button
         :loading="isLoading"
-        label="Testar"
+        label="Test"
         size="small"
         severity="primary"
         @click="testFlowAction"

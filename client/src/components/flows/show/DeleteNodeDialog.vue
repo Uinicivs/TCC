@@ -3,7 +3,7 @@
     <template #header>
       <div class="flex flex-col gap-1">
         <p class="text-sm">
-          Tem certeza que deseja deletar este fluxo? Esta ação não pode ser desfeita.
+          Are you sure you want to delete this flow? This action cannot be undone.
         </p>
       </div>
     </template>
@@ -13,7 +13,7 @@
         <div class="flex items-center gap-2">
           <i class="pi pi-info-circle" />
           <span class="text-sm font-medium">
-            Atenção: Todos os nós e configurações serão perdidos permanentemente.
+            Warning: All nodes and configurations will be permanently lost.
           </span>
         </div>
       </Message>
@@ -22,14 +22,14 @@
     <template #footer>
       <div class="flex justify-end gap-2">
         <Button
-          label="Cancelar"
+          label="Cancel"
           severity="secondary"
           variant="outlined"
           size="small"
           @click="handleCancel"
         />
 
-        <Button label="Deletar Fluxo" severity="danger" size="small" @click="handleConfirm" />
+        <Button label="Delete Flow" severity="danger" size="small" @click="handleConfirm" />
       </div>
     </template>
   </Card>

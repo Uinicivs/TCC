@@ -6,7 +6,7 @@ import { z } from 'zod'
 import type { INode, IMappedNodes } from '@/interfaces/node'
 
 const nodeTitleSchema = z.object({
-  title: z.string().min(1, 'O nome do nó é obrigatório'),
+  title: z.string().min(1, 'Node name is required'),
 })
 
 const nodeData = defineModel<INode>('nodeData', { required: true })
@@ -47,13 +47,13 @@ defineExpose({
   <div class="space-y-2">
     <div class="space-y-2">
       <label for="nodeTitle" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-        Nome <span class="text-red-700">*</span>
+        Name <span class="text-red-700">*</span>
       </label>
       <InputText
         id="nodeTitle"
         v-model="nodeData.title"
         :invalid="!!errors.title"
-        placeholder="Digite um nome para o nó"
+        placeholder="Enter a name for the node"
         autofocus
         required
         class="w-full !bg-transparent"
@@ -64,7 +64,7 @@ defineExpose({
         {{ errors.title }}
       </Message>
       <Message v-else size="small" severity="secondary" variant="simple">
-        Este será o nome exibido no nó.
+        This will be the name shown on the node.
       </Message>
     </div>
 

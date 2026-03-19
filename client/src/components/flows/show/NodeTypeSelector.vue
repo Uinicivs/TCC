@@ -38,11 +38,11 @@ const isNodeDisabled = (node: IMappedNodes) => {
 
 const getTooltipMessage = (node: IMappedNodes) => {
   if (!getFirstNode && node.type !== 'start') {
-    return 'É necessário criar um nó de início primeiro'
+    return 'You need to create a start node first'
   }
 
   if (node.type === 'end' && hasEndNodeInPath) {
-    return 'O nó de fim só pode ser adicionado quando não há outros nós como filhos'
+    return 'The end node can only be added when there are no other child nodes'
   }
 
   return ''

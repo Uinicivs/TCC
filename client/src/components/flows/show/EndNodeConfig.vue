@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-4">
     <div class="space-y-3">
-      <h4 class="font-semibold text-md">Resposta esperada</h4>
+      <h4 class="font-semibold text-md">Expected response</h4>
       <div class="space-y-4">
         <div class="flex items-center gap-3 p-3 response-wrapper rounded-lg">
           <RadioButton
@@ -12,9 +12,9 @@
           />
           <label for="default-response" class="cursor-pointer">
             <div>
-              <p class="font-medium">Usar resposta padrão</p>
+              <p class="font-medium">Use default response</p>
               <p class="text-sm">
-                Retorna automaticamente:
+                Automatically returns:
                 <code class="bg-gray-100 dark:bg-gray-800 px-1 rounded text-xs">
                   {{ defaultResponseValue }}
                 </code>
@@ -32,18 +32,18 @@
               @change="updateResponse"
             />
             <label for="custom-response" class="cursor-pointer">
-              <p class="font-medium">Resposta customizada</p>
-              <p class="text-sm">Configure uma resposta customizada</p>
+              <p class="font-medium">Custom response</p>
+              <p class="text-sm">Configure a custom response</p>
             </label>
           </div>
 
           <transition name="fade">
             <div v-if="responseType === 'custom'" class="space-y-3">
               <div>
-                <label class="block text-sm font-medium mb-2"> Valor da resposta </label>
+                <label class="block text-sm font-medium mb-2">Response value</label>
                 <Textarea
                   v-model="customResponseText"
-                  placeholder='{"status": "success", "reason": "Operação concluída"}'
+                  placeholder='{"status": "success", "reason": "Operation completed"}'
                   rows="4"
                   class="w-full font-mono text-sm !bg-transparent"
                   @input="updateResponse"

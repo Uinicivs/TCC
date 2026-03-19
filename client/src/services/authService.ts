@@ -15,7 +15,7 @@ export const login = async (payload: ILoginPayload): Promise<ILoginResponse> => 
 
     return response.data
   } catch {
-    throw new Error('Falha ao fazer login. Verifique suas credenciais.')
+    throw new Error('Failed to sign in. Check your credentials.')
   }
 }
 

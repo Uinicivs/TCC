@@ -475,9 +475,9 @@ export function useNodeCreation(parentId: INode['parent'], handleId?: string) {
   const getDialogHeader = computed<string>(() => {
     switch (currentStep.value) {
       case steps.chooseNode:
-        return 'Escolha o tipo do nó'
+        return 'Choose node type'
       case steps.setupTitle:
-        return `Configurar ${selectedNode.value?.name}`
+        return `Configure ${selectedNode.value?.name}`
       default:
         return ''
     }

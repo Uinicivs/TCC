@@ -6,6 +6,6 @@ export const getUserData = async (): Promise<IUser> => {
     const response = await api.get<IUser>('/users/me')
     return response.data
   } catch {
-    throw new Error('Falha ao buscar os dados do usuário. Tente novamente.')
+    throw new Error('Failed to fetch user data. Please try again.')
   }
 }

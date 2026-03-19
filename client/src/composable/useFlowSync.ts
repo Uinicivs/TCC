@@ -31,7 +31,7 @@ export function useFlowSync(flowId: string, delay = 3000) {
       await updateFlowNodes(flowId, mapFlowToSchema(nodes))
     } finally {
       toast.removeGroup(TOAST_GROUP)
-      toast.add({ severity: 'success', summary: 'Salvo!', life: 1200, closable: false })
+      toast.add({ severity: 'success', summary: 'Saved!', life: 1200, closable: false })
       isUpdating.value = false
     }
   }, delay)
@@ -52,13 +52,13 @@ export function useFlowSync(flowId: string, delay = 3000) {
       setInitialNodes(nodes)
       await updateFlowNodes(flowId, mapFlowToSchema(nodes))
       toast.removeGroup(TOAST_GROUP)
-      toast.add({ severity: 'success', summary: 'Salvo!', life: 1200, closable: false })
+      toast.add({ severity: 'success', summary: 'Saved!', life: 1200, closable: false })
       return true
     } catch (error) {
       toast.add({
         severity: 'error',
-        summary: 'Erro ao salvar',
-        detail: error instanceof Error ? error.message : 'Erro desconhecido',
+        summary: 'Error while saving',
+        detail: error instanceof Error ? error.message : 'Unknown error',
         life: 3000,
       })
       return false

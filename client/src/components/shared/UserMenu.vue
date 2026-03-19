@@ -23,7 +23,7 @@
         <Button
           severity="danger"
           variant="text"
-          label="Sair"
+          label="Sign out"
           icon="pi pi-sign-out"
           size="small"
           @click="handleLogout"

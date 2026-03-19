@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-2">
     <p class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-      Expressão <span class="text-red-700">*</span>
+      Expression <span class="text-red-700">*</span>
     </p>
 
     <div ref="editorRef" class="rounded-md" />
@@ -34,29 +34,29 @@
 
     <Message severity="info" size="small" :closable="false" class="mt-6">
       <div class="space-y-2">
-        <p class="font-semibold text-sm">💡 Como usar as funções:</p>
+        <p class="font-semibold text-sm">💡 How to use the functions:</p>
         <ul class="space-y-1 text-xs ml-6">
           <li class="mb-4">
             <code class="font-semibold bg-surface-100 dark:bg-surface-800">
-              contains(texto, valor)
+              contains(text, value)
             </code>
-            <div>Verifica se um valor está presente em um texto</div>
+            <div>Checks whether a value exists in a text</div>
           </li>
           <li class="mb-4">
-            <code class="font-semibold bg-surface-100 dark:bg-surface-800"> length(texto) </code>
-            <div>Retorna o número de elementos de um texto</div>
+            <code class="font-semibold bg-surface-100 dark:bg-surface-800"> length(text) </code>
+            <div>Returns the number of elements in a text</div>
           </li>
           <li class="mb-4">
             <code class="font-semibold bg-surface-100 dark:bg-surface-800">
-              startsWith(texto, valor)
+              startsWith(text, value)
             </code>
-            <div>Verifica se um texto começa com o valor especificado</div>
+            <div>Checks whether a text starts with the specified value</div>
           </li>
           <li>
             <code class="font-semibold bg-surface-100 dark:bg-surface-800">
-              endsWith(texto, valor)
+              endsWith(text, value)
             </code>
-            <div>Verifica se um texto termina com o valor especificado</div>
+            <div>Checks whether a text ends with the specified value</div>
           </li>
         </ul>
       </div>
@@ -81,7 +81,7 @@ import type { Variable } from '@/interfaces/variables'
 import { MFEELFunctions, MFEELOperators } from '@/constants/MFEEL'
 
 const expressionSchema = z.object({
-  expression: z.string().min(1, 'A expressão é obrigatória'),
+  expression: z.string().min(1, 'Expression is required'),
 })
 
 interface ITagSectionItem {
@@ -127,7 +127,7 @@ const validateExpression = (): boolean => {
 
 const tagSections = computed<TagSection[]>(() => [
   {
-    label: 'Variáveis disponíveis:',
+    label: 'Available variables:',
     items: availableVariables.value.map((variable: Variable) => ({
       key: variable.displayName,
       label: `${variable.displayName} (${variable.type})`,
@@ -136,7 +136,7 @@ const tagSections = computed<TagSection[]>(() => [
     })),
   },
   {
-    label: 'Operadores:',
+    label: 'Operators:',
     items: MFEELOperators.map((MFEELOperator) => ({
       key: MFEELOperator,
       label: MFEELOperator,
@@ -144,7 +144,7 @@ const tagSections = computed<TagSection[]>(() => [
     })),
   },
   {
-    label: 'Funções:',
+    label: 'Functions:',
     items: MFEELFunctions.map((MFEELFunction) => ({
       key: MFEELFunction,
       label: `${MFEELFunction}()`,
